@@ -1,0 +1,21 @@
+[package]
+name = "pizza-analysis-vietnamese"
+version = "0.1.0"
+authors = ["INFINI Labs <hello@infini.ltd>"]
+edition = "2021"
+license = "MIT"
+description = "Vietnamese text analysis plugin for INFINI Pizza — compound word tokenization via forward maximum matching"
+repository = "https://github.com/pizza-rs/analysis-vietnamese"
+
+[features]
+default = ["std"]
+std = ["pizza-engine/std"]
+
+[dependencies]
+pizza-engine = { path = "../../lib/engine", default-features = false }
+hashbrown = { version = "0.14", default-features = false, features = ["ahash"] }
+once_cell = { version = "1", default-features = false, features = ["alloc"] }
+
+[dev-dependencies]
+
+[workspace]
