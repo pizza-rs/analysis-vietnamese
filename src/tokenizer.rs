@@ -24,7 +24,8 @@ use alloc::vec::Vec;
 use pizza_engine::analysis::Token;
 use pizza_engine::analysis::Tokenizer;
 
-use crate::dictionary::{DICTIONARY, MAX_COMPOUND_LEN};
+use crate::dictionary::DICTIONARY;
+use crate::dictionary::MAX_COMPOUND_LEN;
 
 /// A Vietnamese tokenizer that performs dictionary-based compound word detection.
 ///
@@ -62,12 +63,13 @@ impl Syllable {
 /// Check if a character is a common Vietnamese / Unicode punctuation mark that
 /// shouldn't be part of a word token.
 fn is_vn_punctuation(c: char) -> bool {
-    matches!(c,
+    matches!(
+        c,
         '\u{2013}' | '\u{2014}' |  // en-dash, em-dash
         '\u{2018}' | '\u{2019}' |  // single quotes
         '\u{201C}' | '\u{201D}' |  // double quotes
         '\u{2026}' |               // ellipsis
-        '\u{00AB}' | '\u{00BB}'    // guillemets
+        '\u{00AB}' | '\u{00BB}' // guillemets
     )
 }
 

@@ -63,7 +63,9 @@ mod tests {
     fn test_filters_registered() {
         let mut factory = AnalysisFactory::new();
         register_all(&mut factory);
-        assert!(factory.get_token_filter("vietnamese_normalization").is_some());
+        assert!(factory
+            .get_token_filter("vietnamese_normalization")
+            .is_some());
         assert!(factory.get_token_filter("vietnamese_stop").is_some());
     }
 
