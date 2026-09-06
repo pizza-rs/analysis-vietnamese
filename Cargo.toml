@@ -9,7 +9,7 @@ repository = "https://github.com/pizza-rs/analysis-vietnamese"
 
 [features]
 default = ["std"]
-std = ["pizza-engine/std"]
+std = ["pizza-engine/std", "once_cell/std"]
 
 [dependencies]
 pizza-engine = { path = "../../lib/engine", default-features = false }
